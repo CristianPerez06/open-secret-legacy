@@ -9,11 +9,14 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:cast-vote": "tsx scripts/build-cast-vote.ts",
+    "seed": "tsx --env-file=.env.local scripts/seed.ts"
   },
   "dependencies": {
     "@semaphore-protocol/core": "4.14.5",
     "@supabase/supabase-js": "^2.120.0",
+    "ffjavascript": "0.3.1",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

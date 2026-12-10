@@ -1,8 +1,11 @@
 "use client"
 
 import type { MembershipView } from "@/lib/useMembership"
+import { PollList } from "./PollList"
 
-export function MembershipPanel({ view, retry }: { view: MembershipView; retry: () => void }) {
+export function MembershipPanel({ view, retry, userId, memberCount }: {
+  view: MembershipView; retry: () => void; userId: string; memberCount: number
+}) {
   switch (view.phase) {
     case "checking":
     case "joining":
@@ -16,18 +19,17 @@ export function MembershipPanel({ view, retry }: { view: MembershipView; retry: 
       )
     case "joined_elsewhere":
       return (
-        <section className="card">
-          <p>
-            Your account joined from another browser. Voting is tied to that browser, so here you can see the
-            polls and their results, but you can&apos;t vote.
-          </p>
-        </section>
+        <>
+          <section className="card">
+            <p>
+              Your account joined from another browser. Voting is tied to that browser, so here you can see the
+              polls and their results, but you can&apos;t vote.
+            </p>
+          </section>
+          <PollList userId={userId} identity={null} memberCount={memberCount} />
+        </>
       )
     case "joined":
-      return (
-        <section className="card muted">
-          You&apos;re a member. Your secret key stays in this browser.
-        </section>
-      )
+      return <PollList userId={userId} identity={view.identity} memberCount={memberCount} />
   }
 }

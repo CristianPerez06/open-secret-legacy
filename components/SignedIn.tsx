@@ -32,7 +32,7 @@ export function SignedIn({ session }: { session: Session }) {
           {needed} more {needed === 1 ? "member is" : "members are"} needed before voting opens.
         </p>
       )}
-      <MembershipPanel view={view} retry={() => void retry()} />
+      <MembershipPanel view={view} retry={() => void retry()} userId={userId} memberCount={count ?? 0} />
     </>
   )
 }

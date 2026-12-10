@@ -1,0 +1,2 @@
+[functions.cast-vote]
+verify_jwt = false
