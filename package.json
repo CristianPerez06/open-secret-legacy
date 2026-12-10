@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:cast-vote": "tsx scripts/build-cast-vote.ts"
   },
   "dependencies": {
     "@semaphore-protocol/core": "4.14.5",
