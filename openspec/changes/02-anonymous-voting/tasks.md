@@ -11,7 +11,7 @@
 ## 3. Polls in the app
 
 - [x] 3.1 Create `lib/polls.ts` with `orderPolls(polls, today)`. Verify with vitest that today's mood check comes first, a mood poll of another day is dropped and the rest are newest first.
-- [ ] 3.2 Load the polls on entering the joined state and show a card per poll with its options. Verify by hand: the first card is today's mood check; a second browser of the same company shows the same poll; a general poll with three options inserted in the SQL editor appears after a reload with its three labels.
+- [x] 3.2 Load the polls on entering the joined state and show a card per poll with its options. Verify by hand: the first card is today's mood check; a second browser of the same company shows the same poll; a general poll with three options inserted in the SQL editor appears after a reload with its three labels.
 
 ## 4. The cast-vote function
 
@@ -20,9 +20,9 @@
 
 ## 5. Voting in the app
 
-- [ ] 5.1 Create `lib/vote.ts` with `castVote` and the vote record in local storage, and wire the poll cards: controls, progress, "You voted", "already voted", controls disabled below five members. Verify by hand with five or more members: a vote on the mood check shows "You voted: 4" and adds one row to `votes` whose columns are only `id`, `poll_id`, `domain`, `nullifier`, `message`, `group_size`, `merkle_root` and `proof`.
-- [ ] 5.2 Verify by hand in the Network tab that the vote request has no `Authorization` header, no `apikey` header and no cookies, and that the card still shows "You voted: 4" after a reload.
-- [ ] 5.3 Verify the second attempt by hand: remove the `opensecret:vote:` key in local storage, vote again on the same poll, and check that the card shows that you had already voted and that `votes` has no new row.
+- [x] 5.1 Create `lib/vote.ts` with `castVote` and the vote record in local storage, and wire the poll cards: controls, progress, "You voted", "already voted", controls disabled below five members. Verify by hand with five or more members: a vote on the mood check shows "You voted: 4" and adds one row to `votes` whose columns are only `id`, `poll_id`, `domain`, `nullifier`, `message`, `group_size`, `merkle_root` and `proof`.
+- [x] 5.2 Verify by hand in the Network tab that the vote request has no `Authorization` header, no `apikey` header and no cookies, and that the card still shows "You voted: 4" after a reload.
+- [x] 5.3 Verify the second attempt by hand: remove the `opensecret:vote:` key in local storage, vote again on the same poll, and check that the card shows that you had already voted and that `votes` has no new row.
 
 ## 6. Seed and end-to-end check
 
