@@ -5,11 +5,13 @@ import { useEffect, useState } from "react"
 import { MIN_GROUP_SIZE } from "@/lib/protocol"
 import type { PollRow } from "@/lib/polls"
 import { castVote, loadVote, VOTE_ERROR_MESSAGES, type VoteRecord } from "@/lib/vote"
+import { Results } from "./Results"
 
 const FIRST_PROOF_KEY = "opensecret:proved-once"
 
-export function PollCard({ poll, userId, identity, memberCount }: {
+export function PollCard({ poll, userId, identity, memberCount, messages, onVoted }: {
   poll: PollRow; userId: string; identity: Identity | null; memberCount: number
+  messages: number[]; onVoted: () => void
 }) {
   const [record, setRecord] = useState<VoteRecord | null>(null)
   const [busy, setBusy] = useState(false)
@@ -28,6 +30,7 @@ export function PollCard({ poll, userId, identity, memberCount }: {
       if (outcome.ok) {
         localStorage.setItem(FIRST_PROOF_KEY, "1")
         setRecord(outcome.record)
+        onVoted()
       } else setError(VOTE_ERROR_MESSAGES[outcome.error])
     } catch (e) {
       console.error(e)
@@ -59,6 +62,7 @@ export function PollCard({ poll, userId, identity, memberCount }: {
       )}
       {identity && !record && tooSmall && <p className="small">Voting opens at {MIN_GROUP_SIZE} members.</p>}
       {error && <p className="error">{error}</p>}
+      <Results poll={poll} messages={messages} memberCount={memberCount} />
     </section>
   )
 }

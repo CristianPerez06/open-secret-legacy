@@ -36,3 +36,10 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .question { font-size: 1.15rem; margin: 4px 0 12px; }
 .options { display: flex; flex-wrap: wrap; gap: 8px; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.results { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.result-row { display: grid; grid-template-columns: 5rem 1fr 2rem; align-items: center; gap: 8px; margin: 0 0 6px; }
+.result-label { font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result-count { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-track { background: #eef0f6; border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { background: var(--accent); height: 100%; border-radius: 6px; transition: width 0.4s ease; }

@@ -4,6 +4,7 @@ import type { Identity } from "@semaphore-protocol/core"
 import { useCallback, useEffect, useState } from "react"
 import { orderPolls, type PollRow } from "@/lib/polls"
 import { supabase } from "@/lib/supabase"
+import { useVotes } from "@/lib/useVotes"
 import { PollCard } from "./PollCard"
 
 /** The company's polls. `identity` is null in a read-only browser. */
@@ -24,6 +25,9 @@ export function PollList({ userId, identity, memberCount }: { userId: string; id
     void load()
   }, [load])
 
+  const { votes, reload: reloadVotes } = useVotes(userId, polls?.map((p) => p.id) ?? [])
+  const messagesOf = (pollId: string) => [...votes.values()].filter((v) => v.poll_id === pollId).map((v) => v.message)
+
   if (error) {
     return (
       <section className="card">
@@ -36,7 +40,8 @@ export function PollList({ userId, identity, memberCount }: { userId: string; id
   return (
     <>
       {polls.map((poll) => (
-        <PollCard key={poll.id} poll={poll} userId={userId} identity={identity} memberCount={memberCount} />
+        <PollCard key={poll.id} poll={poll} userId={userId} identity={identity} memberCount={memberCount}
+          messages={messagesOf(poll.id)} onVoted={() => void reloadVotes()} />
       ))}
     </>
   )
