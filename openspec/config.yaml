@@ -1,0 +1,58 @@
+schema: spec-driven
+
+context: |
+  Language: en
+  All artifacts must be written in en.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: OpenSecret, "open to verify, secret to trace". Anonymous votes for
+  verified employees: anyone with a company email signs in, joins their
+  company's group and casts votes nobody can trace back to them. Semaphore
+  zero-knowledge proofs with Supabase in the place of a blockchain. Built for
+  a 90-minute Supabase hackathon.
+
+  Stack: Next.js 16 (App Router), React 19, strict TypeScript, pnpm, vitest.
+  Supabase is the only backend: Auth (Google), Postgres with row-level
+  security, one Edge Function (cast-vote), Realtime. Semaphore V4 through
+  @semaphore-protocol/core 4.14.5. Deployed on Vercel.
+
+  Conventions: every page is a client component and the session lives in the
+  browser (supabase-js); there is no server-side session code. Semaphore code
+  runs only in the browser and in the Edge Function. Pure logic goes in lib/,
+  tests in tests/ (vitest), scripts in scripts/, throwaway checks against real
+  services in spike/, and SQL in supabase/schema.sql (idempotent, run in the
+  project's SQL editor). Nothing stored may link a vote to a user. The secret
+  key never reaches the client.
+
+  The rules that the browser, the Edge Function and the audit must apply
+  identically live in one file with no imports,
+  supabase/functions/cast-vote/protocol.ts, which the app imports through
+  lib/protocol.ts.
+
+  Changes in openspec/changes carry a numeric prefix with the order in which
+  they are applied: each one assumes the previous ones are applied.
+
+  docs/technical-plan.md is the plan the changes were written from. Where it
+  and a change's design differ, the design is the reference.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
