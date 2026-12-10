@@ -26,6 +26,6 @@
 
 ## 6. Seed and end-to-end check
 
-- [ ] 6.1 Write `scripts/seed.ts` with steps 1 to 4 of design.md, and the `seed` script. Verify that `pnpm seed <domain>` prints every seeded vote as accepted, that those rows are in `votes`, and that it exits with code 0.
-- [ ] 6.2 Checkpoint at minute 55. If 4.2 or 6.1 fail because of the Edge runtime, build the route handler fallback of design.md, set `NEXT_PUBLIC_CAST_VOTE_URL` to it and verify that `pnpm seed <domain>` exits with code 0 against it.
-- [ ] 6.3 Add the forbidden cases to the seed script (steps 5 and 6 of design.md). Verify that each prints its expected answer, that `votes` gained no row from them, and that the script still exits with code 0. If the clock is tight, leave this task for last: the tests of 2.2 cover the same rules without the network.
+- [x] 6.1 Write `scripts/seed.ts` with steps 1 to 4 of design.md, and the `seed` script. Verify that `pnpm seed <domain>` prints every seeded vote as accepted, that those rows are in `votes`, and that it exits with code 0.
+- [x] 6.2 Checkpoint at minute 55. If 4.2 or 6.1 fail because of the Edge runtime, build the route handler fallback of design.md, set `NEXT_PUBLIC_CAST_VOTE_URL` to it and verify that `pnpm seed <domain>` exits with code 0 against it.
+- [x] 6.3 Add the forbidden cases to the seed script (steps 5 and 6 of design.md). Verify that each prints its expected answer, that `votes` gained no row from them, and that the script still exits with code 0. If the clock is tight, leave this task for last: the tests of 2.2 cover the same rules without the network.
